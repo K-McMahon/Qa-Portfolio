@@ -22,13 +22,15 @@ This is an active, long-term development project, **not a finished or released g
 | Data and persistence | SQLite, migrations, save/restore and deterministic continuation |
 | Work management | Jira Cloud for tickets, dependencies, and acceptance |
 | Collaboration | ChatGPT-assisted design and review; one inline Codex coding agent |
-| **Latest verified full regression** | **7,020 / 7,020 passing Unity EditMode tests**, November 5, 2026 |
-| **Persistence regression** | **1,616 / 1,616 passing**, in the same accepted checkpoint |
-| **Independent restore proof** | **91 worlds**, written and restored by separate completed processes |
+| **Latest accepted full regression** | **7,930 / 7,930 passing Unity EditMode tests**, December 2, 2026; zero failures, skips or inconclusive cases |
+| **Regression continuity** | **7,830 prior accepted test identities retained** |
+| **Living-world sandbox** | 181/181 focused checkpoint; 100 NPCs, 3,600 in-game seconds, 50 completed crafts (pre-acceptance) |
+| **Historical persistence regression** | **1,616 / 1,616 passing**, November 5 checkpoint; newer accepted save/restore and migration checks also passed |
+| **Independent restore proof** | **91 worlds** at the November 5 checkpoint; subsequent independent writer/reader and historical restore checks verified |
 | First playable text RPG | Integration and independent acceptance still pending |
 | Continuous integration | Local automated acceptance evidence exists; GitHub Actions CI is **not** yet configured for the game |
 
-*These are dated verification results from the accepted Decision & Autonomy V3 implementation, not a claim that all planned gameplay exists or that a new CI run has occurred.*
+*These are dated local verification results. Historical metrics, the accepted December baseline and sandbox evidence are distinct; none implies final playable-game acceptance or a live CI run.*
 
 ## What I do on the project
 
@@ -70,7 +72,32 @@ We designed a workflow that makes a one-person-led development effort manageable
 
 ChatGPT helps with architectural analysis, Jira reconciliation, reviews, and handoffs. The inline coding agent implements and verifies the plan. **I remain responsible for human decisions and QA acceptance.** It is a collaborative workflow, not a claim that one person manually authored every line of game code.
 
-## A verified milestone: Decision & Autonomy V3
+## Current QA checkpoint | December 3, 2026
+
+### Accepted regression and defect investigation
+
+The December 2 accepted regression passed **7,930/7,930 Unity EditMode tests**, retaining all **7,830** previously accepted test identities and recording zero failures, skips or inconclusive results. The newer accepted work also verifies independent process save/restore, historical save compatibility and rollback.
+
+A concrete example: a sandbox comparison found that the same crafting activity completed at different times depending on how closely an NPC was being simulated. That changed downstream records even when the craft output matched. We preserved the original failure, corrected the owning system, verified timing and interrupted learning, then reconciled the fix against the accepted regression. This is an example of integration QA detecting a defect that a simple output check would miss.
+
+### Living-world sandbox | pre-acceptance
+
+- A focused sandbox checkpoint passed **181/181** tests.
+- A 100-NPC workload ran for 3,600 in-game seconds, recording 50 completed crafts, with byte-identical observer-enabled and observer-disabled saves.
+- Named scenarios demonstrated independent goals, genuine question and reply exchanges, permitted knowledge acquisition, relationship changes, campsite establishment, interruption/replanning evidence and voluntary faction departure.
+- Sanitized chronicle reports organize observable NPC outcomes into readable evidence without publishing private character thoughts or internal dialogue.
+
+These are limited, executable scenario results, not proof of unrestricted autonomous society. Additional witness reactions, integration and independent autonomy acceptance remain open.
+
+### Active candidate, not accepted
+
+A separate candidate passed **7,943/7,943** full regression tests on an earlier development tree. Independent review then found a sensory edge case. The corrected tree passed **83/83** focused cases; fresh full regression and independent save/restore verification are pending. The public accepted baseline remains 7,930.
+
+### Engineering workflow improvements
+
+Major changes receive design, cross-system and implementation-plan reviews. ChatGPT supports controlling design and review; one inline Codex agent executes the approved plan, implements, tests and documents the evidence. I retain final acceptance authority. New safeguards require a material, reproducible concern before expanding scope, the smallest safe correction, and an explicit stopping point when the agreed gates pass.
+
+## Historical verified milestone: Decision & Autonomy V3
 
 The **November 5, 2026** accepted Decision V3 implementation is a concrete example of the process. It introduced independent NPC civic decisions and real Government handoffs while preserving earlier system behavior.
 
