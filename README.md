@@ -12,7 +12,7 @@ This portfolio shows how I approach quality from several directions: planning an
 
 | Project | Focus | Result |
 |---|---|---|
-| [Ark of Amerigo](Ark%20of%20Amerigo/README.md) | Game QA, automated testing and project management | 8,057 passing tests, verified independent character behavior, save testing, active development |
+| [Ark of Amerigo](Ark%20of%20Amerigo/README.md) | Game QA, automated testing and project management | 8,057 passing tests, verified independent NPC behavior, save testing, active development |
 | [Automation Exercise QA](Automation%20Exercise%20Project/README.md) | Full QA lifecycle for an e-commerce website | 44 requirements covered, 53 Jira test cases, 6 investigated defects, 14 API cases, and Playwright automation |
 | [QA Wolf Hacker News Validation](QA%20Wolf%20Take%20Home/README.md) | Independent Playwright coding challenge | Exactly 100 unique articles validated in newest-to-oldest order with an HTML evidence report |
 | [Online Sales Portal Analysis](SQL%20Analysis%20Project/README.md) | SQL database design and business intelligence | Six-table database, 15 verified SQL analyses, and a two-page Power BI dashboard |
@@ -20,11 +20,11 @@ This portfolio shows how I approach quality from several directions: planning an
 
 ## Project Spotlight | Ark of Amerigo
 
-**A survival game where characters have lives of their own.** I lead the planning, design and QA of Ark of Amerigo under Spike N Surge. I manage the work in Jira, track changes in GitHub and use AI to help implement and test the game. I am responsible for the requirements and final quality decisions.
+**A survival game where characters have lives of their own.** I lead the planning, design and QA of Ark of Amerigo under Spike N Surge. I manage the work in Jira, track changes in GitHub and use AI to help implement and test the game. I am responsible for the requirements and final quality decisions. The Person Model connects an NPC's physical state, personality, knowledge, relationships, goals and decisions with actions in the world. My QA focus is verifying those interactions through integration, negative, regression and save/restore testing.
 
 The game is actively being developed. Its underlying systems have real implementation and regression evidence, but its fully integrated, human-playable text RPG has **not** yet passed final acceptance. This case study focuses on the work behind the project: tracing requirements, preventing regressions, investigating defects, verifying save data, and deciding when a feature is genuinely ready.
 
-**Verified December 4, 2026 (ET):** All 8,057 automated tests passed, including every one of the 8,052 required previous tests. We have verified that characters can make independent choices in supported scenarios, tested a world with 100 characters and confirmed that saved worlds can reopen and continue correctly. After merging the changes, 110 focused Unity tests and nine report-generation tests passed. These are recorded local results; the full game is still in development.
+**Verified December 4, 2026 (ET):** All 8,057 automated tests passed, including every one of the 8,052 required previous tests. We have verified that NPCs can make independent choices in supported scenarios, tested a world with 100 NPCs and confirmed that saved worlds can reopen and continue correctly. After merging the changes, 110 focused Unity tests and nine report-generation tests passed. These are recorded local results; the full game is still in development.
 
 [**Read the Ark of Amerigo QA case study**](Ark%20of%20Amerigo/README.md)
 
