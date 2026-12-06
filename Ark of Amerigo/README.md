@@ -6,147 +6,112 @@
 
 # Ark of Amerigo | Building a Living World, Testing Every Step
 
-**Ark of Amerigo** is an original, simulation-first survival RPG set in a post-collapse, alternate-history Amerigo. The idea is to build a persistent world where people have their own knowledge, needs, relationships, ambitions, and choices. A settlement should be able to change even when the player is somewhere else.
+## The project
 
-I lead the design, project planning, quality strategy, Jira work management, and acceptance reviews under the **Spike N Surge** studio name, with collaborator input and a single inline AI coding agent helping implement and test the systems. We are building the underlying simulation first and leaving graphical gameplay until the text-based experience has been proven.
+Ark of Amerigo is an original survival role-playing game set in an alternate-history world after a collapse. The idea is to create a world where people have lives of their own. They can have goals, make friends, work, disagree and respond to changing circumstances without the player telling them what to do.
 
-This is an active, long-term development project, **not a finished or released game**. It has real accepted simulation systems and executable QA evidence, but the complete human-playable text RPG is still a milestone ahead of us.
+I lead project planning, design and quality assurance under Spike N Surge, with collaborator input and AI assistance. We're building and testing the simulation before adding graphics. The game is still in development.
 
-## At a glance
+## Results at a glance
 
-| Area | Status / evidence |
+| Area | What we have verified |
 |---|---|
-| Project | Original survival RPG, actively developed |
-| Platform / code | Unity 6.3, C#, headless-first simulation |
-| Automated tests | NUnit and Unity EditMode |
-| Data and persistence | SQLite, migrations, save/restore and deterministic continuation |
-| Work management | Jira Cloud for tickets, dependencies, and acceptance |
-| Collaboration | ChatGPT-assisted design and review; one inline Codex coding agent |
-| **Latest accepted full regression** | **8,057 / 8,057 passing Unity EditMode tests**, December 4, 2026 (ET); zero failures, skips or inconclusive cases |
-| **Regression continuity** | **8,052 prior accepted test identities retained** |
-| **Living-world sandbox** | Accepted; 100 NPCs, 3,600 in-game seconds, 50 completed crafts |
-| **Independent NPC autonomy** | Accepted; 110/110 focused Unity tests and 9/9 renderer tests on merged main |
-| **Readable simulation Chronicle** | 18 pages following 12 NPCs across 24 in-game hours |
-| **Historical persistence regression** | **1,616 / 1,616 passing**, November 5 checkpoint; newer accepted save/restore and migration checks also passed |
-| **Independent restore proof** | **91 worlds** at the November 5 checkpoint; subsequent independent writer/reader and historical restore checks verified |
-| First playable text RPG | Integration and independent acceptance still pending |
-| Continuous integration | Local automated acceptance evidence exists; GitHub Actions CI is **not** yet configured for the game |
+| Automated regression tests | **8,057 of 8,057 passed** on December 4, 2026 (ET). No failures, skips or inconclusive results. |
+| Existing coverage | All 8,052 previously required tests still pass. |
+| Independent character behavior | The living-world test environment and separate autonomy review are complete. |
+| Larger simulation | 100 computer-controlled characters tested together; 50 crafting tasks completed in one hour of game time. |
+| Final integration checks | 110 focused Unity tests and 9 report-generation tests passed after merging the accepted changes. |
+| Simulation report | 18 pages following 12 characters over 24 hours of game time. |
+| Project status | Full playable text-based game remains in development. |
 
-*These are dated local verification results. Historical metrics, the accepted December baseline and sandbox evidence are distinct; none implies final playable-game acceptance or a live CI run.*
+The results are from recorded local automated test runs. They are not live continuous integration results or a claim that the entire game has been completed.
 
-## What I do on the project
+## My role
 
-My involvement spans the **software development life cycle (SDLC)** and the **software testing life cycle (STLC)**. I turn ideas into scoped requirements, decide how features should fit existing systems, build the Jira roadmap, review implementation plans, define acceptance checks, interpret test evidence, and help coordinate fixes.
+I manage the project from the initial idea through design, development, testing and approval. I define what a feature should do, decide what needs to be tested, organize tasks in Jira and review the evidence before approving changes.
 
-I use AI as a development partner, but it does not make the final product decisions. The coding agent can implement a design, run tests, and fix failures. I own the requirements, priorities, architecture decisions, quality expectations, and whether the result is acceptable.
+ChatGPT helps me plan designs and challenge assumptions. A single Codex coding agent helps implement changes, run tests and address defects. I make the final decisions about priorities, requirements and quality. This is a collaborative approach, not a claim that I personally wrote every line of code.
 
-One of the most useful lessons has been learning to ask: **What else could this change break?** A game with multiple interacting systems is an ideal place to make that question part of the daily workflow.
+## How I approach quality assurance
 
-## QA and test strategy
-
-| Practice | How I use it |
+| QA practice | What it means in this project |
 |---|---|
-| **Requirements traceability** | Connect requirements and accepted design contracts to Jira issues, dependencies, and measurable acceptance criteria |
-| **Regression testing** | Keep previously accepted behavior under test while adding new features, with focused and full Unity EditMode gates |
-| **System integration testing** | Check that separate owners, including Health, Inventory, Work, Government, Decision, and Persistence, still interact correctly |
-| **Boundary and negative tests** | Cover duplicate or invalid actions, stale authority, missing information, race conditions, rollback, migration faults, and corruption |
-| **Save and restore testing** | Verify snapshots, SQLite versioning, historical compatibility, and continuation after a fresh process loads the world |
-| **Deterministic replay** | Check that the same legitimate state and controlled randomness produce compatible results after restoration |
-| **Defect investigation** | Preserve failing evidence, identify the actual owner of a defect, repair it, rerun focused cases, and then check broader regression |
-| **Acceptance and release control** | Require exact-source test evidence, integration review, Jira closure, and branch cleanup after safe merging |
+| Requirements and traceability | Every feature has clear expectations and tracked work in Jira. |
+| Test design | I consider what should happen in ordinary situations, at the limits of a feature and when something goes wrong. |
+| Regression testing | We check that changes do not break features that previously worked. |
+| Integration testing | We check how features work together, not just in isolation. |
+| Defect investigation | We reproduce issues, preserve the failed results, find the cause and retest the fix. |
+| Data and save testing | We verify that saving, reopening and continuing the world does not lose or change information unexpectedly. |
+| Acceptance | I review the evidence and approve only the work that meets the agreed expectations. |
 
-### What cross-system testing looks like
+### A real example of finding a defect
 
-When an NPC chooses whether to seek office, a successful test means more than receiving a believable sentence. The person must have the right information, make an independent decision, obtain the right authorization from Government, and produce a valid result. That choice must not grant fake authority, accidentally alter unrelated systems, or change after the world is saved and restored.
+We discovered that characters could finish the same crafting task at different times depending on how closely the game was tracking them. Both produced the correct item, but the difference in timing affected other parts of the simulation. A test that only checked the final inventory would have missed it.
 
-Because this is a simulation, a bug can cross several system boundaries before anyone notices it. The QA process is built around catching those problems early and demonstrating that the repair did not create a new regression.
+We preserved the failing test, corrected the underlying problem and verified that the repair did not break earlier work. A separate issue involving government activity after reopening a saved world was also corrected and tested. These are examples of why I look beyond the most obvious result when testing software.
 
-## Our AI + Jira + GitHub workflow
+## What the simulation has proven
 
-We designed a workflow that makes a one-person-led development effort manageable without treating speed as a substitute for quality.
+We completed the living-world test environment and a separate independent review of character behavior. The scenarios use the actual game systems rather than scripting the outcomes we want to see.
 
-1. **Define:** I set the feature goals, expected behavior, limitations, and questions that must be answered.
-2. **Reconcile:** We compare the plan against the actual repository and neighboring systems, then challenge it through repeated fresh-eye reviews.
-3. **Track:** Jira holds the work, dependencies, blockers, and acceptance obligations. GitHub holds source, review history, system contracts, and verification records.
-4. **Implement:** One inline Codex agent works in an isolated feature workspace, following the agreed design and implementation plan.
-5. **Test and repair:** We use source-backed preflight checks, focused tests, regression runs, and special persistence/replay gates as appropriate. Repairable failures are fixed and retested.
-6. **Accept and integrate:** We verify the exact tested source, update documentation and Jira, integrate accepted work to `main`, and safely remove merged feature branches.
+| Area tested | What happened |
+|---|---|
+| Independent choices | Characters formed goals and chose actions based on their circumstances. Rested and tired characters could make different decisions. |
+| Conversations and relationships | Characters asked questions, replied, learned information and made later choices influenced by earlier help. |
+| Cooperation and boundaries | Characters worked together to build a camp, but could refuse or defer. Work without the necessary permission did not succeed. |
+| Community decisions | Characters joined or refused groups and participated in an election using the game's rules. |
+| Scale | A 100-character simulation completed 50 crafting tasks in one game hour. In another test, increasing the number of completed goals from 2 to 256 did not increase the number of records the software needed to examine. |
+| Saving and reopening | Separate processes saved and reopened the world. The resulting save files matched the uninterrupted day-to-day and camp runs exactly; the 100-character save also matched the accepted version. |
+| Reporting | The 18-page Chronicle describes the lives of 12 characters in chronological order and links observations to recorded evidence. Private thoughts and dialogue remain outside the shared report. |
 
-ChatGPT helps with architectural analysis, Jira reconciliation, reviews, and handoffs. The inline coding agent implements and verifies the plan. **I remain responsible for human decisions and QA acceptance.** It is a collaborative workflow, not a claim that one person manually authored every line of game code.
+These scenarios establish the supported character behavior milestone. They do not prove every possible social behavior or that the complete game is ready for release.
 
-## Current QA checkpoint | December 5, 2026
+## How the automated tests have grown
 
-### Regression growth and acceptance
-
-| Recorded milestone | Passing Unity EditMode tests |
+| Milestone | Passing tests |
 |---|---:|
-| November 5: Decision and Autonomy V3 | 7,020 |
-| December 2: accepted Work and persistence checkpoint | 7,930 |
-| December 4: living-world sandbox | 8,052 |
-| December 4 (ET): independent NPC autonomy | **8,057** |
+| November 5: character decisions and civic behavior | 7,020 |
+| December 2: work and save reliability | 7,930 |
+| December 4: living-world test environment | 8,052 |
+| December 4 (ET): independent character behavior review | **8,057** |
 
-The final unfiltered run passed **8,057/8,057**, preserving all **8,052** required predecessor test identities, with no failures, skips, inconclusive cases or duplicates. All 144 focused historical cases also passed. Fresh merged-main verification passed **110/110 focused Unity tests** and **9/9 Chronicle renderer tests**. The merged game tree and tested tooling are byte-identical to the full candidate run, so the accepted full-suite evidence carries forward. This is local automated acceptance evidence, not a new full CI run.
+The latest full Unity EditMode regression run passed all 8,057 tests with no failures, skips, inconclusive cases or duplicate test identities. All 8,052 required earlier tests were retained. Another 144 focused historical cases passed.
 
-### Living-world sandbox and independent autonomy | accepted
+After merging the approved changes, we ran 110 focused Unity tests and nine report-generation tests successfully. The game code and testing tools matched the version that passed the full suite, so the full result remains valid for that accepted version. Separate-process save tests also matched the earlier accepted results.
 
-The sandbox uses the same authoritative game systems intended for the RPG. It does not use a second NPC brain or script the outcomes being tested. Independent acceptance is separate from building the sandbox itself.
+An earlier November checkpoint included 1,616 passing persistence tests and 91 independent world save and restore proofs. Newer save testing covers interrupted work, compatibility with older saves and recovery from failed saves.
 
-| QA area | Verified behavior or control |
+## How we organize the work
+
+1. I define the feature, its requirements and what will count as success.
+2. We review the design and consider risks before writing code.
+3. Jira tracks the tasks, dependencies, blockers and progress. GitHub records changes and review history.
+4. Codex implements the approved plan and runs tests.
+5. We investigate failures, verify corrections and check existing features for regressions.
+6. I review the evidence before approving the work. We merge accepted changes and update the documentation and Jira.
+
+We also avoid adding complexity just because it is technically possible. A change should solve a real problem, and the solution should be no more complicated than necessary.
+
+## Tools and technologies
+
+| Tool | How we use it |
 |---|---|
-| Autonomous decisions | Original NPCs form goals and choose actions; rested and fatigued characters can select different appropriate responses. |
-| Social integration | Genuine question and reply, permitted information acquisition, witness reactions, relationship-driven later decisions, and faction joining or refusal. |
-| Cooperative work | Genuine camp construction permission and resource use; refusal, deferral and missing build permission are negative controls. |
-| Civic behavior | Named election scenarios with independently selected lawful civic choices. |
-| Scale | A 100-NPC workload recorded 50 completed crafts in 3,600 game seconds. Independent acceptance compared productive 100-NPC tracks. |
-| Bounded processing | The measured goal query examined the same number of rows in scenarios with 2 and 256 completed goals. |
-| Persistence | Separate-process save and restore; merged-main Daylife and camp saves match uninterrupted controls byte for byte, and the productive 100-NPC save matches the accepted candidate. |
-| Reporting | A readable 18-page Chronicle follows 12 NPCs across 24 game hours with source-linked observations. Authorized original speech is verified separately; private dialogue and reasoning are withheld from sanitized reports. |
+| Unity 6.3 and C# | Build the simulation and game systems. |
+| NUnit and Unity Test Framework | Run automated tests and regression checks. |
+| SQLite | Store game data and test save integrity, older save compatibility and recovery. |
+| Jira Cloud | Manage requirements, tasks, defects and acceptance criteria. |
+| Git and GitHub | Track changes, reviews and evidence. |
+| ChatGPT and Codex | Assist design, review, implementation and testing under human direction. |
 
-These results establish the supported autonomy milestone. They do not establish an unrestricted emergent society or final human-playable game acceptance.
+## Where the project goes next
 
-### Defect investigation in practice
+Independent character behavior has passed its milestone review. As of December 5, 2026, work includes storage inside buildings, with starting populations and social history still ahead. The next major goal is a playable text-based RPG that brings the systems together, followed by a separate final acceptance review before graphics.
 
-Sandbox comparison exposed inconsistent crafting completion times when NPC simulation detail changed, even when output quantities matched. The original failure was preserved, the owning system corrected, and timing and interrupted learning retested. A later government restore validation defect was also corrected and verified. This illustrates why integration QA must compare actual state, timing, authorization and continuation rather than only visible outputs.
+The game repository and detailed internal test records are private. This public case study explains the work and verified results without exposing the source code.
 
-### Engineering workflow improvements
+## Why this matters for my QA career
 
-Major changes receive design, cross-system and implementation-plan reviews. ChatGPT supports controlling design and independent review; one inline Codex agent executes the approved plan, implements, tests and documents the evidence. I retain final acceptance authority. Safeguards require a material, reproducible concern before expanding scope, the smallest safe correction, and an explicit stopping point when the agreed gates pass.
-
-## Historical verified milestone: Decision & Autonomy V3
-
-The **November 5, 2026** accepted Decision V3 implementation is a concrete example of the process. It introduced independent NPC civic decisions and real Government handoffs while preserving earlier system behavior.
-
-- **7,020 / 7,020** full Unity EditMode tests passed, with zero skips or inconclusive cases.
-- **1,616 / 1,616** Persistence cases passed within that accepted test checkpoint.
-- **91 worlds** passed independent writer/reader cold continuation checks, including database integrity and matching future outcomes.
-- Actual regression failures were recorded and repaired, then all affected tests and the full suite were rerun.
-- GitHub `main` integration, Jira Done status, and safe feature-branch cleanup were verified after acceptance.
-
-These results are backed by internal test manifests and acceptance documentation. They reflect the specific approved source at that checkpoint, not a universal pass for every unfinished game feature.
-
-## Tools and environment
-
-| Function | Tools / practices |
-|---|---|
-| Simulation development | Unity 6.3, C# |
-| Test automation | NUnit, Unity Test Framework / EditMode |
-| Data verification | SQLite, snapshot and migration checks, cold-process restore testing |
-| Project / test management | Jira Cloud, requirement and defect tracking, acceptance gates |
-| Source control | Git, GitHub, feature branches, review, controlled integration |
-| AI collaboration | ChatGPT-assisted architecture / QA planning and inline Codex implementation |
-| Evidence | Test manifests, source hashes, failure and retest records, acceptance summaries |
-
-## Next milestone and project limits
-
-The next major goal is a real, independently usable **text-based RPG** where players and NPCs can interact with a persistent world through the implemented simulation. The living-world sandbox and independent NPC autonomy gates are complete. Room-anchored stationary storage is in progress; coherent starting populations and social history, integrated world assembly, and separate human-playable acceptance remain ahead. **SNSNG-73** is the integrated assembly gate, followed by **SNSNG-74** for independent human-playable acceptance. Graphical gameplay is planned later.
-
-The game development repository is private. This public portfolio entry summarizes what I do, how the QA process works, and verified historical results **without publishing game source code or internal Jira material**.
-
-## Why it matters for my QA career
-
-Ark of Amerigo has let me practice quality work every day, from writing testable requirements to deciding whether a complex feature is safe to integrate. It pushes me to investigate failures carefully, communicate clearly, think about the entire product, and keep trustworthy regression evidence.
-
-Those are the same habits I want to bring to a professional QA Analyst role.
+This project gives me practical experience taking complex ideas and turning them into clear, testable requirements. It has taught me how to investigate defects that are not immediately obvious, communicate results, manage competing priorities and make decisions based on evidence instead of assumptions. Those are the habits I want to bring to a professional QA Analyst role.
 
 ---
 

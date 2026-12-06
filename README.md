@@ -12,7 +12,7 @@ This portfolio shows how I approach quality from several directions: planning an
 
 | Project | Focus | Result |
 |---|---|---|
-| [Ark of Amerigo](Ark%20of%20Amerigo/README.md) | Game QA, regression strategy, and AI-assisted SDLC/STLC | 8,057-test accepted Unity regression checkpoint, independent save/restore evidence, Jira/GitHub traceability, active development |
+| [Ark of Amerigo](Ark%20of%20Amerigo/README.md) | Game QA, automated testing and project management | 8,057 passing tests, verified independent character behavior, save testing, active development |
 | [Automation Exercise QA](Automation%20Exercise%20Project/README.md) | Full QA lifecycle for an e-commerce website | 44 requirements covered, 53 Jira test cases, 6 investigated defects, 14 API cases, and Playwright automation |
 | [QA Wolf Hacker News Validation](QA%20Wolf%20Take%20Home/README.md) | Independent Playwright coding challenge | Exactly 100 unique articles validated in newest-to-oldest order with an HTML evidence report |
 | [Online Sales Portal Analysis](SQL%20Analysis%20Project/README.md) | SQL database design and business intelligence | Six-table database, 15 verified SQL analyses, and a two-page Power BI dashboard |
@@ -20,11 +20,11 @@ This portfolio shows how I approach quality from several directions: planning an
 
 ## Project Spotlight | Ark of Amerigo
 
-**An original survival RPG and a hands-on exercise in large-scale software quality.** I lead design, development planning, and QA for Ark of Amerigo, a simulation-first game under the Spike N Surge studio name. The workflow connects human-led architecture and acceptance decisions with Jira, GitHub, and a single inline AI coding agent.
+**A survival game where characters have lives of their own.** I lead the planning, design and QA of Ark of Amerigo under Spike N Surge. I manage the work in Jira, track changes in GitHub and use AI to help implement and test the game. I am responsible for the requirements and final quality decisions.
 
 The game is actively being developed. Its underlying systems have real implementation and regression evidence, but its fully integrated, human-playable text RPG has **not** yet passed final acceptance. This case study focuses on the work behind the project: tracing requirements, preventing regressions, investigating defects, verifying save data, and deciding when a feature is genuinely ready.
 
-**Accepted December 4, 2026 checkpoint (ET):** 8,057/8,057 Unity EditMode tests passed, retaining all 8,052 required predecessor test identities with zero failures, skips or inconclusive cases. Both the living-world sandbox and independent NPC autonomy milestone are accepted. Actual merged main passed 110 focused Unity tests and nine Chronicle renderer tests; separate-process save/restore and productive 100-NPC comparisons matched accepted evidence. These are dated local results, not live GitHub Actions CI. Final playable RPG acceptance remains ahead.
+**Verified December 4, 2026 (ET):** All 8,057 automated tests passed, including every one of the 8,052 required previous tests. We have verified that characters can make independent choices in supported scenarios, tested a world with 100 characters and confirmed that saved worlds can reopen and continue correctly. After merging the changes, 110 focused Unity tests and nine report-generation tests passed. These are recorded local results; the full game is still in development.
 
 [**Read the Ark of Amerigo QA case study**](Ark%20of%20Amerigo/README.md)
 
