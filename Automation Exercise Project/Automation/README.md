@@ -118,19 +118,19 @@ The five payment values are fictional test data only. Tests that create disposab
 
 ### When the workflows run
 
-- The nightly regression is scheduled for 2:17 AM Eastern time every day.
+- The daily 2:17 AM Eastern regression schedule was retired on December 28, 2026. Run the regression manually or through the existing change-triggered checks.
 - A push to `main` or a pull request targeting `main` runs the regression when the workflow file or files under `Automation Exercise Project/Automation/` change.
 - The generated monthly-summary path, `Automation Exercise Project/Portfolio Evidence/GitHub Actions/Monthly/**`, is deliberately excluded from these regression triggers so publishing a summary does not create another regression run.
 - A maintainer can run the regression manually with **Run workflow**. Manual runs are trusted runs and require the configured secrets.
 - Pull requests run without repository secrets. Existing-account and payment-dependent tests skip when their required values are unavailable, protecting secrets from untrusted pull-request code.
 
-GitHub may disable scheduled workflows in a public repository after 60 days with no repository activity. If this occurs, a maintainer must first re-enable the workflow through the GitHub Actions UI, the `gh workflow enable` CLI command, or the GitHub Actions API. After re-enabling it, use **Run workflow** to verify manual execution and then confirm the next scheduled run.
+The monthly summary retains its separate schedule for historical evidence. If GitHub disables that scheduled workflow after 60 days of inactivity, a maintainer can re-enable the monthly summary without reintroducing the nightly regression.
 
 ### Evidence and Jira follow-up
 
 Every regression run uploads the Playwright HTML report, QA analytics report, traces, videos, screenshots, execution evidence, and concise test results as the `qa-regression-evidence` artifact. This regression evidence is retained for 30 days.
 
-Trusted scheduled, manual, and `main` push runs add one allowlisted summary comment to the single Jira issue identified by `JIRA_CI_ISSUE_KEY`. The comment is a one-ticket ledger for result counts, event, branch, short commit identifier, and a GitHub Actions link. It does not include credentials, raw logs, or full analytics data. The automation never creates Jira Bug issues. Review the GitHub artifact first, then decide whether defect triage or a Bug is warranted.
+Trusted manual and `main` push runs (and historical scheduled runs before retirement) add one allowlisted summary comment to the single Jira issue identified by `JIRA_CI_ISSUE_KEY`. The comment is a one-ticket ledger for result counts, event, branch, short commit identifier, and a GitHub Actions link. It does not include credentials, raw logs, or full analytics data. The automation never creates Jira Bug issues. Review the GitHub artifact first, then decide whether defect triage or a Bug is warranted.
 
 The monthly workflow runs at 2:47 AM Eastern on the first day of the month. It creates one Markdown summary for the previous Eastern calendar month at `Portfolio Evidence/GitHub Actions/Monthly/YYYY-MM.md`. The summary reconciles every scheduled run as successful, failed, cancelled, or other, includes sanitized links for runs that need review, and shows aggregate test counts only when every included run has complete structured counts.
 
@@ -148,7 +148,7 @@ npx playwright test --list
 
 The first two commands validate deterministic helpers and reporting tests. The list command confirms the full suite is discovered without executing the network-dependent browser and API tests. This workstation has recorded external baseline issues: an untrusted target certificate for API calls, the deliberately documented missing overall-cart-total defect, and an external test-cases-page timeout. Treat those as baseline constraints, not evidence of a successful hosted regression.
 
-Do not claim that the nightly workflow or Jira integration works until a maintainer completes a manual GitHub Actions run with configured repository secrets and reviews its artifacts and Jira ledger comment.
+Do not claim that regression execution or Jira integration works until a maintainer completes a manual GitHub Actions run with configured repository secrets and reviews its artifacts and Jira ledger comment.
 
 ## Evidence behavior
 

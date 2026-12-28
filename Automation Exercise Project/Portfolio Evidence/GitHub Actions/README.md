@@ -4,14 +4,14 @@ This folder holds portfolio evidence produced by the QA regression workflows. It
 
 ## What runs and when
 
-- **Nightly regression:** 2:17 AM Eastern every day.
+- **Nightly regression:** retired December 28, 2026; historical evidence is retained.
 - **Code changes:** a push to `main` or pull request to `main` that changes the regression workflow or `Automation Exercise Project/Automation/`.
 - **Manual execution:** a maintainer can select **Actions > Playwright QA regression > Run workflow** for an on-demand trusted run.
 - **Monthly summary:** 2:47 AM Eastern on the first day of each month. It records the prior Eastern calendar month in `Monthly/YYYY-MM.md`.
 
 The monthly-summary directory is excluded from regression path triggers. Publishing a monthly portfolio file therefore does not start another regression run.
 
-GitHub can disable a scheduled workflow in a public repository after 60 days without activity. If that happens, a maintainer must first re-enable the workflow through the GitHub Actions UI, the `gh workflow enable` CLI command, or the GitHub Actions API. The maintainer should then use **Run workflow** to verify manual execution and confirm the next scheduled run.
+The monthly summary retains its separate schedule. If GitHub disables it after inactivity, a maintainer may re-enable that summary without restoring the daily regression schedule.
 
 ## Evidence and retention
 
@@ -21,7 +21,7 @@ The monthly workflow uploads the generated Markdown summary for 90 days before a
 
 ## Jira ledger
 
-For trusted scheduled, manual, and `main` push runs, the workflow posts one sanitized comment to the existing Jira issue selected by `JIRA_CI_ISSUE_KEY`. This one-ticket ledger records the result, result counts, event, branch, short commit ID, and a GitHub Actions link.
+For trusted manual and `main` push runs (and historical scheduled runs before retirement), the workflow posts one sanitized comment to the existing Jira issue selected by `JIRA_CI_ISSUE_KEY`. This one-ticket ledger records the result, result counts, event, branch, short commit ID, and a GitHub Actions link.
 
 The automation creates no Jira Bug issues. Review the artifact first, then decide whether a failure needs normal defect triage. Pull-request runs do not post to Jira and do not receive repository secrets.
 
@@ -46,4 +46,4 @@ Payment values must be fictional. Disposable account tests use generated `exampl
 
 ## Acceptance status
 
-Local checks confirm the reporting helpers, reporting tests, and test discovery. They do not prove the overnight schedule, GitHub artifact upload, branch-protection behavior, or Jira comment. Verify those items with a manual GitHub Actions run after configuring repository secrets.
+Local checks confirm the reporting helpers, reporting tests, and test discovery. They do not prove GitHub artifact upload, branch-protection behavior, or Jira comment. Verify those items with a manual GitHub Actions run after configuring repository secrets.
